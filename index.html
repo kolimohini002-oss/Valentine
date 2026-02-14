@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>fullscreen · video then link</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #000;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        .video-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+            outline: none;
+        }
+
+        /* hide all controls */
+        video::-webkit-media-controls {
+            display: none !important;
+        }
+        video::-webkit-media-controls-enclosure {
+            display: none !important;
+        }
+        video::-webkit-media-controls-panel {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="video-wrapper">
+        <video id="heroVideo" autoplay playsinline>
+            <!-- FIXED: Check if this path is correct -->
+            <source src="image/first.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <script>
+        (function() {
+            const REDIRECT_URL = "room.html";
+            const video = document.getElementById('heroVideo');
+
+            // Force video to try playing with sound
+            video.controls = false;
+            video.disableRemotePlayback = true;
+            video.setAttribute('webkit-playsinline', '');
+            video.setAttribute('playsinline', '');
+
+            // CRITICAL FIX FOR AUTOPLAY WITH SOUND
+            // Try to play unmuted, but if blocked, show message
+            const playPromise = video.play();
+            
+            if (playPromise !== undefined) {
+                playPromise.catch(error => {
+                    // Autoplay with sound was blocked
+                    console.warn("Autoplay with sound blocked:", error);
+                    
+                    // OPTION 1: Create a simple overlay button (uncomment if you want this)
+                    /*
+                    const btn = document.createElement('button');
+                    btn.innerText = 'Click to Start Video with Sound';
+                    btn.style.cssText = 'position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); z-index:1000; padding:20px 40px; font-size:20px; cursor:pointer; background:white; border:none; border-radius:5px;';
+                    btn.onclick = () => {
+                        video.play();
+                        btn.remove();
+                    };
+                    document.body.appendChild(btn);
+                    */
+                    
+                    // OPTION 2: Force unmute by adding muted temporarily? No, better to inform
+                    // For now, let's just show an alert (you can remove this)
+                    alert("Browser blocked autoplay with sound. Please click anywhere to start video.");
+                    
+                    // Add one-click listener to start video
+                    document.body.addEventListener('click', function startVideo() {
+                        video.play();
+                        document.body.removeEventListener('click', startVideo);
+                    }, { once: true });
+                });
+            }
+
+            // Rest of your code remains the same...
+            function suppressControls() {
+                video.controls = false;
+            }
+            video.addEventListener('mousemove', suppressControls);
+            video.addEventListener('mouseenter', suppressControls);
+            video.addEventListener('click', (e) => {
+                e.preventDefault();
+                return false;
+            });
+
+            video.addEventListener('ended', function onVideoEnd() {
+                video.removeEventListener('ended', onVideoEnd);
+                setTimeout(() => {
+                    window.location.href = REDIRECT_URL;
+                }, 150);
+            });
+
+            window.addEventListener('keydown', (e) => {
+                const key = e.key.toLowerCase();
+                if (key === ' ' || key === 'spacebar' || key === 'k' || key === 'f' || key === 'escape') {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    return false;
+                }
+            }, { passive: false });
+
+            video.addEventListener('contextmenu', (e) => {
+                e.preventDefault();
+                return false;
+            });
+
+            // Add error handling for video loading
+            video.addEventListener('error', function() {
+                console.error("Video failed to load. Check file path:", video.error);
+                alert("Video file not found! Check path: image/Cosmic_Nebula_Glitch_and_Blackout.mp4");
+            });
+
+        })();
+    </script>
+</body>
+</html>

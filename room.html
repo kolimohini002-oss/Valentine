@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Valentine's Day</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+            user-select: none;
+        }
+
+        body, html {
+            width: 100vw;
+            height: 100vh;
+            background-color: #000;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        /* Initial Text */
+        #instruction {
+            position: absolute;
+            top: 90%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 1.5rem;
+            letter-spacing: 5px;
+            transition: opacity 0.5s;
+            z-index: 100;
+            text-shadow: 0 0 10px rgba(255,255,255,0.5);
+        }
+
+        /* Room Scene */
+        #room-scene {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('image/room.png'); /* Change your path here */
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Hearts Container */
+        #hearts-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff4081;
+            font-size: 24px;
+            animation: heart-float linear infinite;
+            filter: drop-shadow(0 0 5px rgba(255,64,129,0.5));
+        }
+
+        @keyframes heart-float {
+            0% {
+                transform: translateY(110vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% {
+                transform: translateY(-20vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Audio Controls */
+        #audio-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            color: white;
+            background: rgba(0,0,0,0.6);
+            padding: 10px 15px;
+            border-radius: 30px;
+            backdrop-filter: blur(5px);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: opacity 0.3s;
+            opacity: 0.7;
+        }
+
+        #audio-controls:hover {
+            opacity: 1;
+        }
+
+        #audio-controls i {
+            font-size: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Elements -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="image/moon.mp3" type="audio/mpeg">
+        <!-- Replace the above src with your own background music file -->
+        Your browser does not support the audio element.
+    </audio>
+
+    <audio id="click-sound" preload="auto">
+        <source src="image/move.mp3" type="audio/mpeg">
+        <!-- Replace the above src with your own click sound effect -->
+        Your browser does not support the audio element.
+    </audio>
+
+    <div id="instruction">Tap!</div>
+
+    <div id="room-scene">
+        <div id="hearts-container"></div>
+    </div>
+
+    <!-- Audio Controls -->
+    <div id="audio-controls">
+        <i class="fas fa-music" id="music-icon"></i>
+        <span id="music-status">Music On</span>
+    </div>
+
+    <script>
+        const instruction = document.getElementById('instruction');
+        const roomScene = document.getElementById('room-scene');
+        const heartsContainer = document.getElementById('hearts-container');
+        
+        // Audio elements
+        const bgMusic = document.getElementById('bg-music');
+        const clickSound = document.getElementById('click-sound');
+        const audioControls = document.getElementById('audio-controls');
+        const musicIcon = document.getElementById('music-icon');
+        const musicStatus = document.getElementById('music-status');
+        
+        let isRevealed = false;
+        let isMusicPlaying = true;
+        const TARGET_LINK = "table.html"; // Change to your desired link
+
+        // Set volume levels
+        bgMusic.volume = 0.5; // 50% volume
+        clickSound.volume = 0.7; // 70% volume
+
+        // Try to play background music automatically
+        function initAudio() {
+            bgMusic.play().catch(error => {
+                console.log("Auto-play was prevented. Click anywhere to start music.");
+                isMusicPlaying = false;
+                updateMusicUI();
+            });
+        }
+
+        // Update music button UI
+        function updateMusicUI() {
+            if (isMusicPlaying) {
+                musicIcon.className = 'fas fa-music';
+                musicStatus.textContent = 'Music On';
+                bgMusic.play();
+            } else {
+                musicIcon.className = 'fas fa-volume-mute';
+                musicStatus.textContent = 'Music Off';
+                bgMusic.pause();
+            }
+        }
+
+        // Toggle music
+        audioControls.addEventListener('click', (e) => {
+            e.stopPropagation();
+            isMusicPlaying = !isMusicPlaying;
+            updateMusicUI();
+        });
+
+        function createHearts() {
+            for (let i = 0; i < 25; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerHTML = '<i class="fas fa-heart"></i>';
+                
+                heart.style.left = `${Math.random() * 100}%`;
+                const duration = Math.random() * 5 + 5;
+                heart.style.animationDuration = `${duration}s`;
+                heart.style.animationDelay = `${Math.random() * 5}s`;
+                heart.style.fontSize = `${Math.random() * 20 + 10}px`;
+                
+                heartsContainer.appendChild(heart);
+            }
+        }
+
+        // Play click sound with error handling
+        function playClickSound() {
+            clickSound.currentTime = 0; // Reset to start
+            clickSound.play().catch(error => {
+                console.log("Click sound couldn't be played:", error);
+            });
+        }
+
+        // =============================================
+        // PAGE VISIBILITY API - Stop audio when tab changes
+        // =============================================
+        // Track if music was playing before tab change
+        let wasMusicPlaying = false;
+
+        document.addEventListener('visibilitychange', function() {
+            if (document.hidden) {
+                // Tab is hidden/background - SAVE STATE and PAUSE music
+                wasMusicPlaying = isMusicPlaying && !bgMusic.paused;
+                bgMusic.pause();
+                console.log('Tab switched - audio stopped');
+            } else {
+                // Tab is visible again - RESUME music if it was playing
+                if (wasMusicPlaying) {
+                    bgMusic.play().catch(error => {
+                        console.log("Could not resume audio:", error);
+                    });
+                    console.log('Tab active - audio resumed');
+                }
+            }
+        });
+
+        // Initialize audio when user interacts
+        document.body.addEventListener('click', (e) => {
+            // Don't trigger if clicking on audio controls
+            if (e.target.closest('#audio-controls')) {
+                return;
+            }
+
+            // Play click sound effect
+            playClickSound();
+
+            if (!isRevealed) {
+                // Phase 1: Reveal the room
+                instruction.style.opacity = '0';
+                roomScene.style.opacity = '1';
+                createHearts();
+                
+                // Start background music if not already playing
+                if (!isMusicPlaying) {
+                    isMusicPlaying = true;
+                    updateMusicUI();
+                }
+                
+                isRevealed = true;
+            } else {
+                // Phase 2: Open link on second click
+                window.open(TARGET_LINK, '_blank');
+            }
+        });
+
+        // Try to initialize audio
+        initAudio();
+
+        // Fallback: Try to play audio on any user interaction
+        function enableAudio() {
+            if (!isMusicPlaying) {
+                isMusicPlaying = true;
+                updateMusicUI();
+            }
+        }
+
+        // Attempt to enable audio on page load
+        document.addEventListener('DOMContentLoaded', enableAudio);
+        
+        // Also try on touch start for mobile devices
+        document.addEventListener('touchstart', enableAudio);
+    </script>
+</body>
+</html>

@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baby Pink Heart Letter · Volume Ducking</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Playfair+Display:ital@0;1&display=swap');
+
+        :root {
+            --bg-color: #fff5f7;
+            --paper-base: #fff0f3;
+            --envelope-pink: #ffd6e0;
+            --heart-red: #ff6b8b;
+            --light-pink: #ffebef;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Playfair Display', serif;
+            background-image: radial-gradient(#ffd6e0 1px, transparent 1px);
+            background-size: 40px 40px;
+            position: relative;
+        }
+
+        .scene {
+            position: relative;
+            width: 360px;
+            height: 240px;
+            cursor: pointer;
+            perspective: 1000px;
+            filter: drop-shadow(0 15px 30px rgba(255, 107, 139, 0.15));
+            margin-bottom: 20px;
+        }
+
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--paper-base) 0%, var(--envelope-pink) 100%);
+            border-radius: 6px;
+            box-shadow: 0 10px 30px rgba(255, 107, 139, 0.2), inset 0 0 40px rgba(255, 255, 255, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .flap {
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 180px solid transparent;
+            border-right: 180px solid transparent;
+            border-top: 130px solid var(--light-pink);
+            transform-origin: top;
+            transition: transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 5;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.08));
+            border-top-color: #fff5f9;
+        }
+
+        .envelope::before {
+            content: '';
+            position: absolute;
+            z-index: 4;
+            border-left: 180px solid transparent;
+            border-right: 180px solid transparent;
+            border-bottom: 130px solid #fff5f9;
+            bottom: 0;
+        }
+
+        .envelope::after {
+            content: '';
+            position: absolute;
+            z-index: 3;
+            border-left: 180px solid var(--envelope-pink);
+            border-right: 180px solid var(--envelope-pink);
+            border-top: 120px solid transparent;
+            bottom: 0;
+        }
+
+        .letter {
+            position: absolute;
+            bottom: 10px;
+            left: 20px;
+            width: 320px;
+            height: 200px;
+            background: #fff;
+            padding: 30px 20px;
+            box-sizing: border-box;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1;
+            box-shadow: 0 4px 20px rgba(255, 107, 139, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            border: 1px solid rgba(255, 214, 224, 0.5);
+            border-radius: 4px;
+            background: linear-gradient(to bottom, #ffffff 0%, #fff9fb 100%);
+        }
+
+        .letter-hint {
+            font-family: 'Dancing Script', cursive;
+            color: var(--heart-red);
+            font-size: 1.8rem;
+            opacity: 0.9;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .heart-seal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 52px;
+            height: 52px;
+            z-index: 6;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: gentlePulse 3s ease-in-out infinite;
+        }
+
+        .simple-heart {
+            position: absolute;
+            width: 52px;
+            height: 52px;
+            background: var(--heart-red);
+            transform: rotate(-45deg);
+            border-radius: 2px;
+            box-shadow: 0 4px 15px rgba(255, 107, 139, 0.4);
+        }
+
+        .simple-heart::before,
+        .simple-heart::after {
+            content: '';
+            position: absolute;
+            width: 52px;
+            height: 52px;
+            background: var(--heart-red);
+            border-radius: 50%;
+        }
+
+        .simple-heart::before {
+            top: -26px;
+            left: 0;
+        }
+
+        .simple-heart::after {
+            left: 26px;
+            top: 0;
+        }
+
+        .corner {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: rgba(255, 255, 255, 0.8);
+            z-index: 7;
+            clip-path: polygon(100% 0, 0 0, 0 100%);
+        }
+
+        .corner-tl {
+            top: 0;
+            left: 0;
+        }
+
+        .corner-tr {
+            top: 0;
+            right: 0;
+            transform: scaleX(-1);
+        }
+
+        .corner-bl {
+            bottom: 0;
+            left: 0;
+            transform: scaleY(-1);
+        }
+
+        .corner-br {
+            bottom: 0;
+            right: 0;
+            transform: scale(-1);
+        }
+
+        .scene.open .flap {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .scene.open .letter {
+            transform: translateY(-170px);
+            z-index: 6;
+            box-shadow: 0 8px 30px rgba(255, 107, 139, 0.25);
+        }
+
+        .scene.open .heart-seal {
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.5);
+        }
+
+        .scene.closing .heart-seal {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        @keyframes gentlePulse {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            50% {
+                transform: translate(-50%, -50%) scale(1.05);
+            }
+        }
+
+        /* OVERLAY — fully transparent background, centered layout */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease;
+            backdrop-filter: none;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .full-page {
+            max-width: 980px;
+            width: 90%;
+            background: transparent;
+            padding: 45px 50px 35px 50px;
+            box-shadow: none;
+            border-radius: 20px;
+            position: relative;
+            transform: scale(0.95);
+            transition: transform 0.6s ease;
+            border: none;
+            overflow-y: auto;
+            max-height: 85vh;
+        }
+
+        /* --- NEW LAYOUT: message container with centered text and image below --- */
+        .message-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            width: 100%;
+            background: rgba(255, 240, 245, 0.25);
+            backdrop-filter: blur(4px);
+            border-radius: 40px;
+            padding: 35px 30px 30px 30px;
+            margin-bottom: 25px;
+        }
+
+        /* Message content: centered and slightly larger */
+        .message-content {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            /* bigger for prominence */
+            color: #d43f62;
+            /* deeper romantic tone */
+            line-height: 1.6;
+            text-align: center;
+            /* fully centered */
+            width: 100%;
+            text-shadow: 0 2px 10px rgba(255, 240, 245, 0.9);
+            background: transparent;
+            padding: 0 10px;
+            word-break: break-word;
+        }
+
+        /* Image container now placed below the text, centered */
+        .message-image-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 430px;
+            /* fixed width for image */
+            margin: 0 auto;
+            /* auto horizontal centering */
+        }
+
+        .message-image {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(255, 120, 140, 0.3);
+            border: 3px solid white;
+        }
+
+        .image-caption {
+            font-family: 'Playfair Display', serif;
+            font-size: 1rem;
+            color: #b14a62;
+            font-style: italic;
+            text-align: center;
+            margin-top: 12px;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 6px 20px;
+            border-radius: 40px;
+        }
+
+        /* AUDIO PLAYER (INSIDE MESSAGE) – clean and elegant */
+        .inside-player-section {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            background: rgba(255, 210, 220, 0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 60px;
+            padding: 16px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 6px 25px rgba(255, 107, 139, 0.2);
+            border: 1px solid rgba(255, 210, 220, 0.4);
+            margin-top: 10px;
+        }
+
+        .player-controls {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .player-btn {
+            background: white;
+            border: none;
+            color: #ff6b8b;
+            font-size: 22px;
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 2px 10px rgba(255, 107, 139, 0.2);
+        }
+
+        .player-btn:hover {
+            background: #ff6b8b;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .elegant-line {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.4rem;
+            color: #b14a62;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 8px 22px;
+            border-radius: 40px;
+            letter-spacing: 0.5px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(255, 107, 139, 0.1);
+            border: 1px dashed #ffb6c1;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 25px;
+            right: 30px;
+            background: rgba(255, 214, 224, 0.7);
+            border: none;
+            font-size: 2.2rem;
+            cursor: pointer;
+            color: var(--heart-red);
+            line-height: 1;
+            transition: all 0.3s ease;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            z-index: 110;
+        }
+
+        .close-btn:hover {
+            background: var(--heart-red);
+            color: white;
+            transform: rotate(90deg);
+        }
+
+        .hint {
+            position: absolute;
+            bottom: 8%;
+            color: #ff8fa3;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-size: 12px;
+            font-weight: 600;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 10px 25px;
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(255, 107, 139, 0.15);
+            border: 1px solid rgba(255, 214, 224, 0.5);
+        }
+
+        .floating-hearts {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: rgba(255, 107, 139, 0.2);
+            font-size: 24px;
+            animation: floatUp 15s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.8;
+            }
+
+            90% {
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .scene {
+                transform: scale(0.85);
+                margin-bottom: 10px;
+            }
+
+            .full-page {
+                padding: 30px 20px;
+                width: 95%;
+            }
+
+            .message-content {
+                font-size: 2.2rem;
+            }
+
+            .message-image-container {
+                width: 220px;
+            }
+
+            .inside-player-section {
+                padding: 14px 18px;
+            }
+
+            .player-controls {
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Floating hearts background -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <div class="hint" id="status">Click the heart</div>
+
+    <!-- ENVELOPE SCENE -->
+    <div class="scene" id="envelopeScene">
+        <div class="corner corner-tl"></div>
+        <div class="corner corner-tr"></div>
+        <div class="corner corner-bl"></div>
+        <div class="corner corner-br"></div>
+        <div class="heart-seal" id="heartSeal">
+            <div class="simple-heart"></div>
+        </div>
+        <div class="flap"></div>
+        <div class="letter" id="letterElement">
+            <div class="letter-hint">For you</div>
+        </div>
+        <div class="envelope"></div>
+    </div>
+
+    <!-- FULL-PAGE MESSAGE – transparent, text centered, image below -->
+    <div class="overlay" id="fullScreenOverlay">
+        <button class="close-btn" id="closeBtn">&times;</button>
+        <div class="full-page">
+            <!-- Message container: vertical column (text above, image below) -->
+            <div class="message-container">
+                <!-- Centered text first -->
+                <div class="message-content">
+                    My Baby you are the best, i like your everyyyyything.. <br>
+                    You are so soft like a cottoncandy and,<br>
+                    Bright like a Sunflower that fills colour in my Life.<br>
+                    You are my heart if I'm the brain.<br>
+                    You are my Everything, My pretty little world.<br><br>
+                    I'm Always YOURS!
+                </div>
+                <!-- Image container now BELOW the text, centered -->
+                <div class="message-image-container">
+                    <img src="image/love.jpeg" alt="Special Memory" class="message-image"
+                        onerror="this.src='https://placekitten.com/280/200'; this.alt='placeholder kitty';">
+                    <div class="image-caption">A special memory just for you.</div>
+                </div>
+            </div>
+
+            <!-- AUDIO PLAYER (volume ducking) -->
+            <div class="inside-player-section">
+                <div class="player-controls">
+                    <button class="player-btn" id="playPauseFixedBtn"><i class="fas fa-play"
+                            id="playPauseIcon"></i></button>
+                    <span class="elegant-line" id="elegantLine">Message for your heart</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio assets -->
+    <audio id="bg-music" loop preload="auto">
+        <source src="image/maula.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="click-sound" preload="auto">
+        <source src="image/move.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="envelope-open-sound" preload="auto">
+        <source src="image/move.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="letter-open-sound" preload="auto">
+        <source src="image/move.mp3" type="audio/mpeg">
+    </audio>
+    <!-- Fixed audio (moon.mp3) -->
+    <audio id="fixedAudio" loop preload="auto" style="display: none;">
+        <source src="image/whisper.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        (function () {
+            // ----- ELEMENTS -----
+            const scene = document.getElementById('envelopeScene');
+            const overlay = document.getElementById('fullScreenOverlay');
+            const closeBtn = document.getElementById('closeBtn');
+            const status = document.getElementById('status');
+            const heartSeal = document.getElementById('heartSeal');
+            const letter = document.getElementById('letterElement');
+            const floatingHearts = document.getElementById('floatingHearts');
+
+            // Audio elements
+            const bgMusic = document.getElementById('bg-music');
+            const clickSound = document.getElementById('click-sound');
+            const envelopeOpenSound = document.getElementById('envelope-open-sound');
+            const letterOpenSound = document.getElementById('letter-open-sound');
+            const fixedAudio = document.getElementById('fixedAudio');
+
+            // Player controls
+            const playPauseFixedBtn = document.getElementById('playPauseFixedBtn');
+            const playPauseIcon = document.getElementById('playPauseIcon');
+            const elegantLine = document.getElementById('elegantLine');
+
+            // State
+            let isOpen = false;
+            let isAnimating = false;
+            let isMusicPlaying = true;    // bg music initially on
+            let isFixedPlaying = false;
+
+            // Volume levels
+            const BG_NORMAL_VOLUME = 0.15;
+            const BG_DUCKED_VOLUME = 0.04;
+            const FIXED_AUDIO_VOLUME = 0.5;
+
+            bgMusic.volume = BG_NORMAL_VOLUME;
+            clickSound.volume = 0.1;
+            envelopeOpenSound.volume = 0.12;
+            letterOpenSound.volume = 0.12;
+            fixedAudio.volume = FIXED_AUDIO_VOLUME;
+
+            // ----- FLOATING HEARTS -----
+            for (let i = 0; i < 18; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerHTML = '❤';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 24 + 16) + 'px';
+                heart.style.animationDelay = Math.random() * 15 + 's';
+                heart.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                floatingHearts.appendChild(heart);
+            }
+
+            // ----- BACKGROUND MUSIC -----
+            function initBgMusic() { bgMusic.play().catch(() => { isMusicPlaying = false; }); }
+            initBgMusic();
+
+            function playSound(soundEl) {
+                if (soundEl) { soundEl.currentTime = 0; soundEl.play().catch(() => { }); }
+            }
+
+            // ----- ENVELOPE ACTIONS -----
+            function openEnvelope() {
+                if (isAnimating) return;
+                isAnimating = true;
+                heartSeal.classList.add('clicked');
+                playSound(clickSound);
+                playSound(envelopeOpenSound);
+                scene.classList.add('open');
+                scene.classList.remove('closing');
+                status.innerText = "Click the Card to read";
+                isOpen = true;
+                setTimeout(() => { heartSeal.classList.remove('clicked'); isAnimating = false; }, 400);
+            }
+
+            function closeEnvelope() {
+                if (isAnimating) return;
+                isAnimating = true;
+                playSound(clickSound);
+                scene.classList.remove('open');
+                scene.classList.add('closing');
+                status.innerText = "Click the heart to open";
+                isOpen = false;
+                setTimeout(() => { scene.classList.remove('closing'); isAnimating = false; }, 700);
+            }
+
+            // ----- EVENT LISTENERS -----
+            heartSeal.addEventListener('click', (e) => { e.stopPropagation(); openEnvelope(); });
+
+            scene.addEventListener('click', (e) => {
+                playSound(clickSound);
+                if (e.target === letter && isOpen) {
+                    playSound(letterOpenSound);
+                    overlay.classList.add('active');
+                    return;
+                }
+                if (e.target.closest('.heart-seal')) return;
+                if (!isOpen) openEnvelope(); else closeEnvelope();
+            });
+
+            letter.addEventListener('click', (e) => {
+                if (isOpen) {
+                    playSound(clickSound);
+                    playSound(letterOpenSound);
+                    overlay.classList.add('active');
+                    e.stopPropagation();
+                }
+            });
+
+            closeBtn.addEventListener('click', () => {
+                playSound(clickSound);
+                if (isFixedPlaying) {
+                    fixedAudio.pause();
+                    bgMusic.volume = BG_NORMAL_VOLUME;
+                    isFixedPlaying = false;
+                    playPauseIcon.className = 'fas fa-play';
+                    elegantLine.innerText = 'music for your heart';
+                }
+                overlay.classList.remove('active');
+            });
+
+            overlay.addEventListener('click', (e) => { if (e.target === overlay) { playSound(clickSound); overlay.classList.remove('active'); } });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && overlay.classList.contains('active')) {
+                    playSound(clickSound);
+                    if (isFixedPlaying) {
+                        fixedAudio.pause();
+                        bgMusic.volume = BG_NORMAL_VOLUME;
+                        isFixedPlaying = false;
+                        playPauseIcon.className = 'fas fa-play';
+                        elegantLine.innerText = 'music for your heart';
+                    }
+                    overlay.classList.remove('active');
+                }
+                if ((e.key === ' ' || e.key === 'Enter') && !overlay.classList.contains('active')) {
+                    e.preventDefault();
+                    if (!isOpen) openEnvelope();
+                    else { playSound(letterOpenSound); overlay.classList.add('active'); }
+                }
+            });
+
+            // Hover effects
+            scene.addEventListener('mouseenter', () => { if (!isOpen) scene.style.filter = 'drop-shadow(0 20px 40px rgba(255, 107, 139, 0.25))'; });
+            scene.addEventListener('mouseleave', () => { scene.style.filter = 'drop-shadow(0 15px 30px rgba(255, 107, 139, 0.15))'; });
+            heartSeal.addEventListener('mouseenter', () => { if (!isOpen) heartSeal.style.filter = 'drop-shadow(0 0 20px rgba(255, 107, 139, 0.6))'; });
+            heartSeal.addEventListener('mouseleave', () => { heartSeal.style.filter = 'none'; });
+
+            // Image fallback
+            const msgImage = document.querySelector('.message-image');
+            if (msgImage) { msgImage.onerror = function () { this.src = 'https://placekitten.com/300/200'; this.alt = 'cute cat'; }; }
+
+            // ---------- FIXED AUDIO PLAYER WITH VOLUME DUCKING ----------
+            playPauseFixedBtn.addEventListener('click', function () {
+                if (fixedAudio.paused) {
+                    bgMusic.volume = BG_DUCKED_VOLUME;   // duck background
+                    fixedAudio.play()
+                        .then(() => {
+                            isFixedPlaying = true;
+                            playPauseIcon.className = 'fas fa-pause';
+                            elegantLine.innerText = 'whispering now...';
+                        })
+                        .catch(err => console.log('play error', err));
+                } else {
+                    fixedAudio.pause();
+                    bgMusic.volume = BG_NORMAL_VOLUME;
+                    isFixedPlaying = false;
+                    playPauseIcon.className = 'fas fa-play';
+                    elegantLine.innerText = 'music for your heart';
+                }
+            });
+
+            fixedAudio.onended = function () {
+                bgMusic.volume = BG_NORMAL_VOLUME;
+                isFixedPlaying = false;
+                playPauseIcon.className = 'fas fa-play';
+                elegantLine.innerText = 'music for your heart';
+            };
+
+            // Keep bg music alive
+            function ensureBgMusic() { if (bgMusic.paused && isMusicPlaying) { bgMusic.play().catch(() => { }); } }
+            setInterval(ensureBgMusic, 2000);
+
+            // Enable audio on first interaction
+            document.addEventListener('touchstart', function () { bgMusic.play().catch(() => { }); }, { once: true });
+            document.addEventListener('mousemove', function () { bgMusic.play().catch(() => { }); }, { once: true });
+        })();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day Experience</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;1,500&family=Cormorant+Garamond:wght@400;500;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-color: #f9e3e3;
+            color: #333;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Room background */
+        #room-scene {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-color: #f9e3e3;
+            background-image: url('image/table%20top.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Increased size for the Clickable Paper */
+        .paper {
+            position: absolute;
+            bottom: 8%;
+            right: 18%;
+            width: 150px;
+            height: 200px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transform: rotate(-5deg);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .paper:hover {
+            transform: rotate(0deg) scale(1.08);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .paper i {
+            font-size: 48px;
+            color: #ff4081;
+            margin-bottom: 15px;
+        }
+
+        .paper-text {
+            font-size: 18px;
+            font-family: 'Playfair Display', serif;
+            color: #c73636;
+            font-weight: bold;
+        }
+
+        /* Envelope Card - Positioned in top right corner */
+        .envelope-container {
+            position: absolute;
+            top: 270px;
+            left: 72%;
+            z-index: 10;
+            transform: scale(0.6) rotate(-40deg);
+            transform-origin: top left;
+        }
+
+        .envelope-scene {
+            position: relative;
+            width: 380px;
+            height: 280px;
+            cursor: pointer;
+            perspective: 1000px;
+            filter: drop-shadow(0 15px 30px rgba(255, 107, 139, 0.15));
+        }
+
+        /* The Envelope Base - Baby Pink */
+        .envelope {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffd6e0 100%);
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(255, 107, 139, 0.2), inset 0 0 40px rgba(255, 255, 255, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        /* The Flap */
+        .flap {
+            position: absolute;
+            top: 0;
+            width: 0;
+            height: 0;
+            border-left: 190px solid transparent;
+            border-right: 190px solid transparent;
+            border-top: 140px solid #ffebef;
+            transform-origin: top;
+            z-index: 5;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.08));
+            border-top-color: #fff5f9;
+        }
+
+        /* Simple Heart Seal - Centered */
+        .heart-seal {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 56px;
+            height: 56px;
+            z-index: 6;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: gentlePulse 3s ease-in-out infinite;
+        }
+
+        @keyframes gentlePulse {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+
+            50% {
+                transform: translate(-50%, -50%) scale(1.05);
+            }
+        }
+
+        .simple-heart {
+            position: absolute;
+            width: 56px;
+            height: 56px;
+            background: #ff6b8b;
+            transform: rotate(-45deg);
+            border-radius: 3px;
+            box-shadow: 0 4px 15px rgba(255, 107, 139, 0.4);
+        }
+
+        .simple-heart::before,
+        .simple-heart::after {
+            content: '';
+            position: absolute;
+            width: 56px;
+            height: 56px;
+            background: #ff6b8b;
+            border-radius: 50%;
+        }
+
+        .simple-heart::before {
+            top: -28px;
+            left: 0;
+        }
+
+        .simple-heart::after {
+            left: 28px;
+            top: 0;
+        }
+
+        /* Pocket Layers */
+        .envelope::before {
+            content: '';
+            position: absolute;
+            z-index: 4;
+            border-left: 190px solid transparent;
+            border-right: 190px solid transparent;
+            border-bottom: 140px solid #fff5f9;
+            bottom: 0;
+        }
+
+        .envelope::after {
+            content: '';
+            position: absolute;
+            z-index: 3;
+            border-left: 190px solid #ffd6e0;
+            border-right: 190px solid #ffd6e0;
+            border-top: 130px solid transparent;
+            bottom: 0;
+        }
+
+        /* The Letter Paper - Now a clickable link */
+        .envelope-letter-wrapper {
+            position: absolute;
+            bottom: 12px;
+            left: 24px;
+            width: 332px;
+            height: 236px;
+            z-index: 20;
+            cursor: pointer;
+        }
+
+        .envelope {
+            position: relative;
+        }
+
+        /* Envelope Corner Details */
+        .corner {
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            background: rgba(255, 255, 255, 0.8);
+            z-index: 7;
+            clip-path: polygon(100% 0, 0 0, 0 100%);
+        }
+
+        .corner-tl {
+            top: 0;
+            left: 0;
+        }
+
+        .corner-tr {
+            top: 0;
+            right: 0;
+            transform: scaleX(-1);
+        }
+
+        .corner-bl {
+            bottom: 0;
+            left: 0;
+            transform: scaleY(-1);
+        }
+
+        .corner-br {
+            bottom: 0;
+            right: 0;
+            transform: scale(-1);
+        }
+
+        /* Letter Code in Top Right of Envelope */
+        .letter-code {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 8;
+            background: rgba(255, 255, 255, 0.95);
+            border: 1px solid rgba(255, 214, 224, 0.8);
+            border-radius: 4px;
+            padding: 6px 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: #ff6b8b;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            backdrop-filter: blur(4px);
+        }
+
+        .letter-code::before {
+            content: "✉️";
+            font-size: 0.9rem;
+        }
+
+        /* Ring Toggle Container - Positioned on left side */
+        .ring-container {
+            position: absolute;
+            top: 50%;
+            left: 6.5%;
+            transform: translateY(-50%) rotate(-20deg);
+            z-index: 15;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .ring-title {
+            font-family: 'Dancing Script', cursive;
+            color: #ff4081;
+            font-size: 24px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+            padding: 8px 20px;
+            border-radius: 30px;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .ring-image {
+            max-width: 450px;
+            max-height: 450px;
+            cursor: pointer;
+            user-select: none;
+            border-radius: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            padding: 15px;
+        }
+
+        .ring-image:hover {
+            transform: scale(1.05);
+        }
+
+        /* Valentine Form - ELEGANT ROMANTIC FONTS & NEW DIALOG */
+        #valentine-form {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            width: 460px;
+            background: linear-gradient(145deg, #fff5f8 0%, #ffe9ef 100%);
+            padding: 50px 35px;
+            border-radius: 40px;
+            box-shadow: 0 20px 50px rgba(255, 64, 129, 0.3);
+            text-align: center;
+            z-index: 20;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 2px solid rgba(255, 182, 193, 0.6);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+
+        #valentine-form.active {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .form-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 52px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #c5305e;
+            text-shadow: 2px 2px 0 rgba(255, 220, 240, 0.6);
+            letter-spacing: 1px;
+        }
+
+        .trap-dialog {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 24px;
+            font-style: italic;
+            font-weight: 500;
+            color: #8b4e5a;
+            margin-bottom: 40px;
+            padding: 8px 16px;
+            background: rgba(255, 248, 250, 0.7);
+            border-radius: 50px;
+            display: inline-block;
+            box-shadow: 0 2px 10px rgba(255, 188, 193, 0.2);
+            backdrop-filter: blur(2px);
+            border: 1px solid rgba(255, 220, 220, 0.8);
+        }
+
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .valentine-btn {
+            padding: 15px 40px;
+            font-size: 22px;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            min-width: 150px;
+            background-color: #ff6b8b;
+            color: white;
+            box-shadow: 0 8px 20px rgba(255, 107, 139, 0.4);
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 1.5px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .valentine-btn:hover {
+            background-color: #e75480;
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(231, 84, 128, 0.5);
+        }
+
+        /* Congratulations Page - ELEGANT ROMANTIC FONTS */
+        #congratulations-page {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, rgba(40, 10, 20, 0.97), rgba(80, 20, 40, 0.98));
+            z-index: 30;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.2s ease;
+            backdrop-filter: blur(6px);
+        }
+
+        #congratulations-page.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .congrats-content {
+            text-align: center;
+            max-width: 700px;
+            padding: 60px 50px;
+            background: radial-gradient(circle at 30% 30%, #ffdae0, #ffb6c1);
+            border-radius: 80px 20px 80px 20px;
+            box-shadow: 0 0 70px rgba(255, 182, 193, 0.5);
+            animation: softGlow 3s infinite alternate;
+            border: 3px solid rgba(255, 255, 255, 0.6);
+        }
+
+        @keyframes softGlow {
+            0% { box-shadow: 0 0 50px rgba(255, 140, 170, 0.5); }
+            100% { box-shadow: 0 0 90px rgba(255, 64, 129, 0.7); }
+        }
+
+        .congrats-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 64px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: #fff1f7;
+            text-shadow: 4px 4px 0 #9f4b5c, 2px 2px 15px rgba(255, 220, 240, 0.8);
+            letter-spacing: 3px;
+        }
+
+        .congrats-message {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 32px;
+            font-weight: 600;
+            color: rgb(151, 28, 52);
+            margin-bottom: 35px;
+            line-height: 1.5;
+            background: rgba(255, 250, 240, 0.3);
+            padding: 18px 22px;
+            border-radius: 60px;
+            backdrop-filter: blur(2px);
+            font-style: italic;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.3);
+        }
+
+        .hearts-container {
+            font-size: 70px;
+            color: #ff1a4f;
+            margin-top: 20px;
+            letter-spacing: 20px;
+            text-shadow: 0 0 30px rgba(255, 80, 120, 0.9);
+        }
+
+        /* Instructions */
+        .instructions {
+            position: absolute;
+            bottom: 30px;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(90deg, transparent, #ffd6e0, transparent);
+            text-align: center;
+            color: #a52d4c;
+            font-size: 22px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            z-index: 25;
+            padding: 12px 0;
+            backdrop-filter: blur(3px);
+            letter-spacing: 2px;
+        }
+
+        /* Audio Controls - Transparent On/Off Toggle Button in Corner */
+        .audio-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            color: #ff6b8b;
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(8px);
+            padding: 12px 18px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            opacity: 0.8;
+        }
+
+        .audio-controls:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 139, 0.25);
+            opacity: 1;
+        }
+
+        .audio-controls i {
+            font-size: 18px;
+            filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.1));
+        }
+
+        /* Hover Effects for Envelope */
+        .envelope-scene:hover {
+            filter: drop-shadow(0 20px 40px rgba(255, 107, 139, 0.25));
+        }
+
+        .heart-seal:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            animation: none;
+        }
+
+        .heart-seal:hover .simple-heart {
+            box-shadow: 0 6px 20px rgba(255, 107, 139, 0.5);
+        }
+
+        .letter-code:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            background: rgba(255, 255, 255, 1);
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 1024px) {
+            .envelope-container {
+                top: 30px;
+                left: 60%;
+                transform: scale(0.5);
+            }
+            .paper {
+                bottom: 20%;
+                right: 15%;
+                width: 140px;
+                height: 180px;
+            }
+            .ring-container {
+                left: 5%;
+            }
+            .ring-image {
+                max-width: 160px;
+                max-height: 160px;
+            }
+            .audio-controls {
+                bottom: 15px;
+                right: 15px;
+                padding: 10px 16px;
+            }
+            #valentine-form {
+                width: 90%;
+                max-width: 400px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .envelope-container {
+                top: 20px;
+                right: 20px;
+                left: auto;
+                transform: scale(0.45);
+            }
+            .paper {
+                bottom: 20%;
+                right: 10%;
+                width: 120px;
+                height: 160px;
+            }
+            .ring-container {
+                top: 30%;
+                left: 5%;
+            }
+            .ring-image {
+                max-width: 130px;
+                max-height: 130px;
+            }
+            .ring-title {
+                font-size: 18px;
+                padding: 5px 15px;
+            }
+            #valentine-form {
+                width: 90%;
+                max-width: 350px;
+                padding: 35px 20px;
+            }
+            .form-title {
+                font-size: 42px;
+            }
+            .trap-dialog {
+                font-size: 20px;
+            }
+            .valentine-btn {
+                padding: 12px 25px;
+                min-width: 110px;
+                font-size: 18px;
+            }
+            .congrats-content {
+                padding: 30px;
+                margin: 20px;
+            }
+            .congrats-title {
+                font-size: 48px;
+            }
+            .congrats-message {
+                font-size: 26px;
+            }
+            .audio-controls {
+                bottom: 15px;
+                right: 15px;
+                padding: 8px 14px;
+                font-size: 13px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .envelope-container {
+                transform: scale(0.35);
+            }
+            .paper {
+                bottom: 15%;
+                right: 5%;
+                width: 100px;
+                height: 140px;
+            }
+            .paper i {
+                font-size: 36px;
+            }
+            .paper-text {
+                font-size: 14px;
+            }
+            .ring-image {
+                max-width: 100px;
+                max-height: 100px;
+            }
+            .ring-title {
+                font-size: 16px;
+                padding: 4px 12px;
+            }
+            .audio-controls {
+                bottom: 10px;
+                right: 10px;
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+        }
+
+        /* Page Visibility Notice */
+        .visibility-notice {
+            position: fixed;
+            bottom: 100px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            z-index: 999;
+            backdrop-filter: blur(4px);
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <!-- Audio Elements -->
+    <audio id="bg-music" loop preload="auto">
+        <!-- Romantic background music - replace with your own file -->
+        <source src="image/moon.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <audio id="click-sound" preload="auto">
+        <!-- Ring click sound effect -->
+        <source src="image/ringbox2.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <audio id="paper-click-sound" preload="auto">
+        <!-- Paper click sound effect - replace with your own file -->
+        <source src="image/move.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <!-- Room Scene -->
+    <div id="room-scene">
+        <!-- Envelope Card in Top Right Corner (30% smaller) -->
+        <div class="envelope-container">
+            <div class="envelope-scene">
+                <!-- Envelope corners -->
+                <div class="corner corner-tl"></div>
+                <div class="corner corner-tr"></div>
+                <div class="corner corner-bl"></div>
+                <div class="corner corner-br"></div>
+
+                <!-- Simple Heart Seal - Navigates to letter -->
+                <div class="heart-seal" onclick="window.location.href='letter copy.html';" style="cursor: pointer;">
+                    <div class="simple-heart"></div>
+                </div>
+
+                <div class="flap"></div>
+
+                <!-- Letter as a clickable link -->
+                <div class="envelope-letter-wrapper" onclick="window.location.href='letter copy.html';"></div>
+
+                <div class="envelope"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Clickable Paper on Table (Increased Size) -->
+    <div class="paper" id="clickable-paper">
+        <i class="fas fa-heart"></i>
+        <div class="paper-text">Open</div>
+    </div>
+
+    <!-- Ring Toggle Section - Positioned on Left Side -->
+    <div class="ring-container">
+        <img id="ring-display" class="ring-image" src="image/ring1.png" alt="Ring">
+    </div>
+
+    <!-- Transparent Audio Controls - On/Off Toggle Button in Corner -->
+    <div class="audio-controls" id="audioControls">
+        <i class="fas fa-music" id="musicIcon"></i>
+        <span id="musicStatus">Music On</span>
+    </div>
+
+    <!-- Valentine Form - with romantic dialog and elegant fonts -->
+    <div id="valentine-form">
+        <div class="form-title">Will you be my Valentine?</div>
+        <!-- NEW DIALOG added below title, romantic & elegant font -->
+        <div class="trap-dialog">Don't worry, it's not a trap... or is it?</div>
+        <div class="buttons-container">
+            <button class="valentine-btn" id="no-btn1">YES</button>
+            <button class="valentine-btn" id="no-btn2">NO</button>
+        </div>
+    </div>
+
+    <!-- Congratulations Page - elegant romantic fonts -->
+    <div id="congratulations-page">
+        <div class="congrats-content">
+            <div class="congrats-title">Awww My Baby!</div>
+            <div class="congrats-message">I knew you couldn't resist!<br> You're officially hooked on me now!</div>
+            <div class="hearts-container">
+                <i class="fas fa-heart"></i>
+                <i class="fas fa-heart"></i>
+                <i class="fas fa-heart"></i>
+            </div>
+        </div>
+    </div>
+
+    <!-- Instructions -->
+    <div class="instructions" id="instructions">Click on the card, envelope, or ring</div>
+
+    <!-- Page Visibility Notice (hidden by default) -->
+    <div class="visibility-notice" id="visibilityNotice">Audio paused - tab inactive</div>
+
+    <script>
+        // Get DOM elements
+        const clickablePaper = document.getElementById('clickable-paper');
+        const valentineForm = document.getElementById('valentine-form');
+        const congratulationsPage = document.getElementById('congratulations-page');
+        const noBtn1 = document.getElementById('no-btn1');
+        const noBtn2 = document.getElementById('no-btn2');
+        const instructions = document.getElementById('instructions');
+        const envelopeScene = document.querySelector('.envelope-scene');
+        const heartSeal = document.querySelector('.heart-seal');
+        const visibilityNotice = document.getElementById('visibilityNotice');
+
+        // Audio elements
+        const bgMusic = document.getElementById('bg-music');
+        const clickSound = document.getElementById('click-sound');
+        const paperClickSound = document.getElementById('paper-click-sound');
+
+        // Audio controls
+        const audioControls = document.getElementById('audioControls');
+        const musicIcon = document.getElementById('musicIcon');
+        const musicStatus = document.getElementById('musicStatus');
+
+        // Ring toggle elements
+        const ringImg = document.getElementById('ring-display');
+        const sound = document.getElementById('click-sound');
+
+        // State variables
+        let isMusicPlaying = true;
+        let wasMusicPlaying = false;
+
+        // =============================================
+        // AUDIO SETUP
+        // =============================================
+
+        // Set volume levels
+        bgMusic.volume = 0.4; 
+        clickSound.volume = 0.3; 
+        if (paperClickSound) paperClickSound.volume = 0.25; 
+
+        // Try to play background music automatically
+        function initAudio() {
+            bgMusic.play().catch(error => {
+                console.log("Auto-play was prevented. User interaction needed.");
+                isMusicPlaying = false;
+                updateMusicUI();
+            });
+        }
+
+        // Update music button UI
+        function updateMusicUI() {
+            if (isMusicPlaying) {
+                musicIcon.className = 'fas fa-music';
+                musicStatus.textContent = 'Music On';
+                bgMusic.play().catch(() => { });
+            } else {
+                musicIcon.className = 'fas fa-volume-mute';
+                musicStatus.textContent = 'Music Off';
+                bgMusic.pause();
+            }
+        }
+
+        // Toggle music
+        audioControls.addEventListener('click', (e) => {
+            e.stopPropagation();
+            isMusicPlaying = !isMusicPlaying;
+            updateMusicUI();
+
+            if (clickSound) {
+                clickSound.currentTime = 0;
+                clickSound.volume = 0.15;
+                clickSound.play().catch(() => { });
+            }
+        });
+
+        // =============================================
+        // PAGE VISIBILITY API - Stop audio when tab changes
+        // =============================================
+        document.addEventListener('visibilitychange', function () {
+            if (document.hidden) {
+                wasMusicPlaying = isMusicPlaying && !bgMusic.paused;
+                bgMusic.pause();
+                if (visibilityNotice) {
+                    visibilityNotice.style.display = 'block';
+                    setTimeout(() => {
+                        visibilityNotice.style.display = 'none';
+                    }, 2000);
+                }
+            } else {
+                if (wasMusicPlaying) {
+                    bgMusic.play().catch(error => {
+                        console.log("Could not resume audio:", error);
+                    });
+                }
+            }
+        });
+
+        // =============================================
+        // RING TOGGLE FUNCTIONALITY
+        // =============================================
+        if (ringImg) {
+            const ring1 = "image/ring1.png";
+            const ring2 = "image/ring2.png";
+
+            ringImg.addEventListener('click', function (e) {
+                e.stopPropagation();
+
+                if (ringImg.src.includes("ring1.png") || ringImg.src.includes("ring1")) {
+                    ringImg.src = ring2;
+                } else {
+                    ringImg.src = ring1;
+                }
+
+                if (sound) {
+                    sound.currentTime = 0;
+                    sound.volume = 0.3;
+                    sound.play().catch(error => {
+                        console.log("Audio play failed:", error);
+                    });
+                }
+            });
+        }
+
+        // =============================================
+        // VALENTINE FORM FUNCTIONALITY
+        // =============================================
+
+        function showValentineForm() {
+            valentineForm.classList.add('active');
+            instructions.textContent = "Make your choice...";
+
+            if (paperClickSound) {
+                paperClickSound.currentTime = 0;
+                paperClickSound.play().catch(() => { });
+            }
+        }
+
+        function handleButtonClick() {
+            noBtn1.textContent = "YES";
+            noBtn2.textContent = "YES";
+
+            noBtn1.style.backgroundColor = "#4caf50";
+            noBtn2.style.backgroundColor = "#4caf50";
+            noBtn1.disabled = true;
+            noBtn2.disabled = true;
+
+            if (clickSound) {
+                clickSound.currentTime = 0;
+                clickSound.volume = 0.2;
+                clickSound.play().catch(() => { });
+            }
+
+            setTimeout(() => {
+                valentineForm.classList.remove('active');
+                setTimeout(() => {
+                    congratulationsPage.classList.add('active');
+                    instructions.textContent = "You've made the best choice! Happy Valentine's Day! ❤️";
+                }, 500);
+            }, 1000);
+        }
+
+        // =============================================
+        // EVENT LISTENERS
+        // =============================================
+
+        clickablePaper.addEventListener('click', function (e) {
+            e.stopPropagation();
+            showValentineForm();
+        });
+
+        noBtn1.addEventListener('click', function (e) {
+            e.stopPropagation();
+            handleButtonClick();
+        });
+
+        noBtn2.addEventListener('click', function (e) {
+            e.stopPropagation();
+            handleButtonClick();
+        });
+
+        // Envelope hover effects
+        if (envelopeScene) {
+            envelopeScene.addEventListener('mouseenter', () => {
+                envelopeScene.style.filter = 'drop-shadow(0 20px 40px rgba(255, 107, 139, 0.25))';
+            });
+
+            envelopeScene.addEventListener('mouseleave', () => {
+                envelopeScene.style.filter = 'drop-shadow(0 15px 30px rgba(255, 107, 139, 0.15))';
+            });
+        }
+
+        if (heartSeal) {
+            heartSeal.addEventListener('mouseenter', () => {
+                heartSeal.style.filter = 'drop-shadow(0 0 20px rgba(255, 107, 139, 0.6))';
+            });
+
+            heartSeal.addEventListener('mouseleave', () => {
+                heartSeal.style.filter = 'none';
+            });
+        }
+
+        document.body.addEventListener('click', function (e) {
+            // No action, just prevents body click from interfering
+        });
+
+        // =============================================
+        // INITIALIZATION
+        // =============================================
+
+        initAudio();
+
+        function enableAudio() {
+            if (!isMusicPlaying) {
+                isMusicPlaying = true;
+                updateMusicUI();
+            }
+        }
+
+        document.addEventListener('touchstart', enableAudio);
+        document.addEventListener('mousemove', enableAudio, { once: true });
+
+        console.log("Valentine's Day Experience loaded with romantic dialog & elegant fonts");
+    </script>
+</body>
+</html>
